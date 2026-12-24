@@ -45,7 +45,7 @@ nav a{text-decoration:none}
 .lang{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
 .lang button{all:unset;cursor:pointer;min-height:40px;min-width:44px;padding:0 12px;display:grid;place-items:center;font:700 14px Cairo,sans-serif}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media (max-width:720px){nav{display:none}.lang{margin-inline-start:auto}.logo{height:40px}}
+@media (max-width:720px){nav{display:none}.lang{margin-inline-start:auto}.logo{height:40px}.tabs{top:56px}}
 
 /* hero */
 .hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
@@ -69,9 +69,12 @@ html[lang=tr] .hero h1{letter-spacing:-.5px}
 /* menu */
 .menuhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
 .menuhead small{color:var(--soft);font-size:14px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0;margin-bottom:10px;scrollbar-width:none;position:sticky;top:62px;z-index:3;background:var(--bg)}
+.cat{scroll-margin-top:130px;margin-bottom:28px}
+.ch{font-size:22px;font-weight:800;margin:6px 0 14px;display:flex;align-items:center;gap:10px}
+.ch::after{content:'';flex:1;height:3px;border-radius:3px;background:var(--org);opacity:.5}
 .tabs button{all:unset;cursor:pointer;flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700;display:grid;place-items:center}
-.tabs button[aria-selected=true]{background:var(--org);border-color:var(--org);color:#1a0f05}
+.tabs button:focus-visible{outline:3px solid var(--org);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:12px}
 .item{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
 .item img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
@@ -243,8 +246,8 @@ body.carting .sticky{display:none}
       <h2><span class="ar">المنيو</span><span class="tr">Menü</span></h2>
       <small><span class="ar">اضغط على زر واتساب جنب أي صنف وبيوصل طلبك للمحل.</span><span class="tr">Ürünün yanındaki WhatsApp tuşuna basın, siparişiniz restorana gitsin.</span></small>
     </div>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="grid" id="grid"></div>
+    <nav class="tabs" id="tabs" aria-label="Menu sections"></nav>
+    <div id="grid"></div>
     <p class="note"><span class="ar">الأسعار بالليرة التركية.</span><span class="tr">Fiyatlar Türk lirasıdır.</span></p>
   </div>
 </section>
@@ -363,13 +366,13 @@ const drawCart=()=>{
 };
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+Number(b.dataset.d));draw();});
 const draw=()=>{
-  tabs.innerHTML=CATS.map(c=>`<button role="tab" id="t-${c.id}" aria-selected="${c.id===cur}"><span class="ar">${esc(c.ar)}</span><span class="tr">${esc(c.tr)}</span></button>`).join('');
-  const c=CATS.find(x=>x.id===cur);
-  grid.innerHTML=c.items.map((it,i)=>{const k=c.id+i,q=cart[k]||0;return `<div class="item${q?' on':''}"><img src="img/${it.img}.webp" alt="${esc(lang()==='tr'?it.tr:it.ar)}" loading="lazy" width="520" height="520"><div class="body"><h3><span class="ar">${esc(it.ar)}</span><span class="tr">${esc(it.tr)}</span></h3>${it.dar?`<p><span class="ar">${esc(it.dar)}</span><span class="tr">${esc(it.dtr)}</span></p>`:''}<div class="row"><div class="price">${fmt(it.p)}</div><div class="step">${q?`<button class="m" data-k="${k}" data-d="-1" aria-label="-">−</button><b>${q}</b>`:''}<button data-k="${k}" data-d="1" aria-label="+">+</button></div></div></div></div>`;}).join('');
+  tabs.innerHTML=CATS.map(c=>`<button data-c="${c.id}"><span class="ar">${esc(c.ar)}</span><span class="tr">${esc(c.tr)}</span></button>`).join('');
+  const card=(c,it,i)=>{const k=c.id+i,q=cart[k]||0;return `<div class="item${q?' on':''}"><img src="img/${it.img}.webp" alt="${esc(lang()==='tr'?it.tr:it.ar)}" loading="lazy" width="520" height="520"><div class="body"><h3><span class="ar">${esc(it.ar)}</span><span class="tr">${esc(it.tr)}</span></h3>${it.dar?`<p><span class="ar">${esc(it.dar)}</span><span class="tr">${esc(it.dtr)}</span></p>`:''}<div class="row"><div class="price">${fmt(it.p)}</div><div class="step">${q?`<button class="m" data-k="${k}" data-d="-1" aria-label="-">−</button><b>${q}</b>`:''}<button data-k="${k}" data-d="1" aria-label="+">+</button></div></div></div></div>`;};
+  grid.innerHTML=CATS.map(c=>`<section class="cat" id="c-${c.id}"><h3 class="ch"><span class="ar">${esc(c.ar)}</span><span class="tr">${esc(c.tr)}</span></h3><div class="grid">${c.items.map((it,i)=>card(c,it,i)).join('')}</div></section>`).join('');
   drawCart();
   document.querySelectorAll('[data-wa]').forEach(a=>a.href=waLink());
 };
-tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.id.slice(2);draw();});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=document.getElementById('c-'+b.dataset.c);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 const setLang=l=>{
   const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
   document.getElementById('l-ar').setAttribute('aria-pressed',l==='ar');
