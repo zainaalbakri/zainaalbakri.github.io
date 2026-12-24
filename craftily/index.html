@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftily demo website</title>
+<meta name="claude:search" content="A demo restaurant website for Craftily, a shawarma and grilled chicken restaurant in Fatih, Istanbul. It opens on an animated yellow screen with the logo, floating food doodles, a language choice and a tap-to-start button, then a hero with rotating dish illustrations, the full menu with prices and a basket that sends the order on WhatsApp, opening hours and a map, in Arabic and Turkish. Like a restaurant landing site or online ordering menu.">
+<meta name="theme-color" content="#FECA36">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--y:#FECA36;--y2:#FFD95E;--yd:#E9B21A;
+--bg:light-dark(#F3F3F5,#18181A);--paper:light-dark(#ffffff,#232326);--ink:light-dark(#3B3B3E,#F1F1F2);
+--soft:light-dark(#77777B,#B4B4B9);--line:light-dark(#E2E2E6,#36363A);--char:#3B3B3E;--red:#E52521}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+html[lang=tr] body{font-family:Montserrat,Cairo,"Segoe UI",sans-serif}
+html[lang=ar] .tr,html[lang=tr] .ar{display:none!important}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2,h3{line-height:1.12;margin:0}
+h2{font-size:clamp(28px,5vw,42px);font-weight:900}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none;border:2px solid transparent}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--char);outline-offset:3px}
+.btn svg{width:22px;height:22px;flex:none}
+.wa{background:#1fa855;color:#fff}
+.dark{background:var(--char);color:#fff}
+.ghost{border-color:currentColor;color:inherit}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--y);box-shadow:0 2px 0 var(--yd)}
+header .wrap{display:flex;align-items:center;gap:12px;padding:8px max(4vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .ic{width:46px;height:46px;flex:none}
+.brand .wm{height:22px;width:auto}
+nav.top{display:flex;gap:20px;margin-inline-start:auto;font-weight:800;color:var(--char)}
+nav.top a{text-decoration:none}
+.lang{display:flex;border:2px solid var(--char);border-radius:12px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;min-height:40px;min-width:44px;padding:0 12px;display:grid;place-items:center;font:800 14px Cairo,sans-serif;color:var(--char)}
+.lang button[aria-pressed=true]{background:var(--char);color:var(--y)}
+@media (max-width:720px){nav.top{display:none}.lang{margin-inline-start:auto}.brand .ic{width:40px;height:40px}.brand .wm{height:18px}}
+
+/* hero */
+.hero{background:var(--y);color:var(--char);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23000' stroke-opacity='.06' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M20 40l26-26 10 10-26 26z'/%3E%3Cpath d='M100 30c10-10 30-6 30 10s-20 22-30 12'/%3E%3Cpath d='M30 110h30l-4 30H34z'/%3E%3Cpath d='M36 110v-16M45 110V90M54 110v-14'/%3E%3Cpath d='M100 110c0-12 10-20 22-20s22 8 22 20z'/%3E%3C/svg%3E");pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,7vw,62px);font-weight:900;line-height:1.05}
+html[lang=tr] .hero h1{letter-spacing:-.5px}
+.hero p{font-size:clamp(17px,2.2vw,20px);margin:16px 0 26px;max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.55);padding:7px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.chip b{color:var(--char)}
+.stage{position:relative;justify-self:center;width:min(100%,520px);margin:0}
+.stage .frame{position:relative;aspect-ratio:520/400;border-radius:30px;background:var(--paper);box-shadow:0 14px 0 var(--yd),0 26px 50px rgba(0,0,0,.18);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 3.5s ease-out}
+.slide.on{opacity:1;transform:scale(1)}
+.slide svg{width:100%;height:100%}
+.slide .cap{position:absolute;bottom:14px;inset-inline-start:14px;background:var(--char);color:#fff;border-radius:14px;padding:8px 14px;font-weight:800;font-size:16px;line-height:1.2}
+.slide .cap small{display:block;color:var(--y);font:800 15px Montserrat,Cairo,sans-serif;direction:ltr;unicode-bidi:isolate;text-align:start}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:22px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--char);opacity:.25;transition:opacity .3s,width .3s}
+.dots i.on{opacity:1;width:24px;border-radius:9px}
+.badge{position:absolute;top:-14px;inset-inline-end:-8px;width:86px;height:86px;border-radius:50%;background:var(--char);color:var(--y);display:grid;place-content:center;text-align:center;font:800 14px/1 Montserrat,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(-8deg);z-index:2}
+.badge b{font-size:25px;display:block}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1;max-width:430px;margin:6px auto 4px}.hero{padding-top:26px}}
+
+/* art motion */
+.spin{animation:roll 2.8s linear infinite}
+@keyframes roll{to{transform:translateY(-48px)}}
+.heat{animation:glow 1.3s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.knife{transform-box:fill-box;transform-origin:100% 0;animation:slice 2.4s ease-in-out infinite}
+@keyframes slice{0%,100%{transform:rotate(0)}45%{transform:rotate(-14deg) translateY(30px)}60%{transform:rotate(-14deg) translateY(30px)}}
+.drop{animation:fall 2.4s ease-in infinite}
+@keyframes fall{0%,40%{transform:translateY(0);opacity:0}50%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.steam path{animation:rise 2.8s ease-in-out infinite}
+.steam path+path{animation-delay:1s}.steam path+path+path{animation-delay:1.8s}
+@keyframes rise{0%{transform:translateY(12px);opacity:0}40%{opacity:.6}100%{transform:translateY(-26px);opacity:0}}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+
+/* menu */
+.menuhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.menuhead small{color:var(--soft);font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:12px;scrollbar-width:none;position:sticky;top:62px;z-index:3;background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;flex:none;min-height:44px;padding:0 16px;border-radius:12px;background:var(--paper);border:2px solid var(--line);font-weight:800;display:flex;align-items:center;gap:8px}
+.tabs button svg{width:26px;height:26px}
+.tabs button.cur{background:var(--y);border-color:var(--y);color:var(--char)}
+.tabs button:focus-visible{outline:3px solid var(--char);outline-offset:2px}
+@media (max-width:720px){.tabs{top:56px}}
+.cat{scroll-margin-top:130px;margin-bottom:34px}
+.ch{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.ch .ti{display:inline-flex;align-items:center;gap:10px;background:var(--y);color:var(--char);padding:6px 18px 6px 10px;border-radius:14px;font-size:22px;font-weight:900;box-shadow:0 4px 0 var(--yd)}
+html[dir=rtl] .ch .ti{padding:6px 10px 6px 18px}
+.ch .ti svg{width:38px;height:38px}
+.ch .opt{font-size:13px;font-weight:700;color:var(--soft)}
+.ch::after{content:'';flex:1;height:2px;background:var(--line)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.list{grid-template-columns:minmax(0,1fr)}}
+.item{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:10px 12px;transition:border-color .2s}
+.item.on{border-color:var(--y)}
+.item .pic{flex:none;width:58px;height:58px;border-radius:14px;background:var(--y);display:grid;place-items:center}
+.item .pic svg{width:46px;height:46px}
+.item .body{flex:1}
+.item h3{font-size:17px;font-weight:800;line-height:1.3}
+.item p{margin:2px 0 0;color:var(--soft);font-size:14px;line-height:1.4}
+.vars{display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex:none}
+.var{display:flex;align-items:center;gap:8px}
+.var .vl{font-size:12px;font-weight:700;color:var(--soft);text-align:end;line-height:1.2;max-width:72px}
+.price{font:800 16px Montserrat,Cairo,sans-serif;color:var(--ink);direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.price.alt{background:var(--y);color:var(--char);padding:1px 8px;border-radius:8px}
+.step{flex:none;display:flex;align-items:center;gap:4px}
+.step button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:800 22px/1 Montserrat,sans-serif;background:var(--char);color:var(--y)}
+.step button.m{background:transparent;color:var(--ink);border:2px solid var(--line);width:34px;height:34px;border-radius:10px}
+.step b{min-width:18px;text-align:center;font:800 16px Montserrat,sans-serif}
+.note{font-size:13px;color:var(--soft);margin-top:4px}
+.item{flex-wrap:wrap}
+@media (max-width:560px){.item.two .vars{flex-basis:100%;flex-direction:row;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px}.item.two .var .vl{max-width:none}}
+
+/* facts */
+.facts{background:var(--char);color:#f2f2f2}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fact{border-inline-start:4px solid var(--y);padding-inline-start:16px}
+.fact .big{font:800 clamp(34px,6vw,52px)/1 Montserrat,Cairo,sans-serif;color:var(--y)}
+.fact div:last-child{margin-top:8px;font-size:16px;opacity:.9}
+.serv{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.serv span{background:rgba(255,255,255,.1);padding:4px 12px;border-radius:999px;font-size:14px}
+@media (max-width:720px){.facts .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media (max-width:760px){.visit .wrap{grid-template-columns:minmax(0,1fr)}}
+.addr{font-size:18px;margin:14px 0 6px}
+.hours{width:100%;border-collapse:collapse;margin:18px 0 22px;font-size:16px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:end;font-weight:800;direction:ltr}
+.map{border-radius:24px;overflow:hidden;border:6px solid var(--y);background:var(--paper);aspect-ratio:4/3}
+.map iframe{width:100%;height:100%;border:0;display:block}
+
+footer{background:var(--y);color:var(--char);text-align:center;padding:36px 16px 100px}
+footer .brand{justify-content:center;margin-bottom:12px}
+footer .brand .ic{width:64px;height:64px}footer .brand .wm{height:30px}
+footer p{margin:4px 0;font-size:15px;font-weight:600}
+.soc{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.soc a{width:46px;height:46px;border-radius:50%;background:var(--char);color:var(--y);display:grid;place-items:center}
+.soc svg{width:22px;height:22px}
+
+.sticky{position:fixed;inset-inline:12px;bottom:12px;z-index:6;display:none;gap:10px}
+.sticky .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media (max-width:720px){.sticky{display:flex}}
+.demo{position:fixed;inset-inline-start:12px;top:70px;z-index:4;background:var(--char);color:#fff;font:600 12px Montserrat,Cairo,sans-serif;padding:5px 11px;border-radius:999px;opacity:.88}
+
+/* opening screen */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(110% 80% at 50% 40%,#FFD95E 0,#FECA36 45%,#F2B415 100%);color:var(--char);display:grid;place-items:center;overflow:hidden;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s}
+#intro.gone{transform:translateY(-100%);opacity:.6;pointer-events:none}
+.doodles{position:absolute;inset:0;pointer-events:none}
+.doodles svg{position:absolute;width:64px;height:64px;opacity:0;animation:drift linear infinite}
+@keyframes drift{0%{transform:translateY(110vh) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translateY(-20vh) rotate(var(--r,180deg));opacity:0}}
+#intro .in{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px;width:min(420px,100%);text-align:center}
+.ilogo{display:flex;flex-direction:column;align-items:center;gap:16px}
+.disc{width:min(170px,44vw);aspect-ratio:1;border-radius:50%;background:var(--char);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:pop .8s cubic-bezier(.2,1.4,.4,1) .15s both}
+.disc img{width:66%;height:auto;animation:twirl .9s cubic-bezier(.3,1.5,.5,1) .5s both}
+.disc img.wob{animation:wob .6s ease-in-out}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes twirl{from{transform:rotate(-200deg) scale(.4);opacity:0}}
+@keyframes wob{30%{transform:rotate(-12deg)}65%{transform:rotate(7deg)}}
+.iword{width:min(300px,74vw);height:auto;clip-path:inset(0 100% 0 0);animation:wipe .9s cubic-bezier(.6,0,.2,1) 1s forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+.reveal{animation:fade .6s ease-out both}
+.r1{animation-delay:1.6s}.r2{animation-delay:1.8s}.r4{animation-delay:2.2s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+#intro .tag{font:700 14px/1.4 Montserrat,sans-serif;letter-spacing:1.5px;margin-top:-6px}
+.ilang{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.ilang button{all:unset;cursor:pointer;min-height:52px;border-radius:16px;border:2px solid var(--char);background:rgba(255,255,255,.35);font:800 17px Cairo,Montserrat,sans-serif;display:grid;place-items:center}
+.ilang button[aria-pressed=true]{background:var(--char);color:var(--y)}
+.go{all:unset;cursor:pointer;width:100%;min-height:58px;border-radius:18px;background:var(--char);color:#fff;font:800 19px Cairo,Montserrat,sans-serif;display:grid;place-items:center;box-shadow:0 8px 0 #1f1f21;animation:fade .6s ease-out 2s both,pulse 1.8s ease-in-out 2.8s infinite}
+@keyframes pulse{50%{transform:translateY(-3px);box-shadow:0 11px 0 #1f1f21}}
+.icons{display:flex;gap:12px;justify-content:center}
+.icons a{width:50px;height:50px;border-radius:50%;background:rgba(59,59,62,.12);display:grid;place-items:center;color:var(--char)}
+.icons svg{width:24px;height:24px}
+#intro .dm{position:absolute;bottom:14px;inset-inline:0;text-align:center;font:600 12px Montserrat,sans-serif;opacity:.6}
+
+/* cart */
+#cart{position:fixed;inset-inline:12px;bottom:12px;z-index:7;max-width:560px;margin-inline:auto;display:none;align-items:center;gap:12px;background:var(--char);color:#fff;border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 12px 34px rgba(0,0,0,.35);animation:fade .35s ease-out}
+html[dir=rtl] #cart{padding:10px 18px 10px 10px}
+#cart.show{display:flex}
+#cart .cnt{display:grid;place-items:center;min-width:40px;height:40px;border-radius:50%;background:var(--y);color:var(--char);font:800 17px Montserrat,sans-serif}
+#cart .txt{flex:1;font-weight:700;line-height:1.3;font-size:15px}
+#cart .txt b{color:var(--y)}
+#cart .txt small{display:block;opacity:.75;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cart .btn{min-height:46px;padding:0 16px;font-size:15px}
+body.carting .sticky{display:none}
+</style>
+</head>
+<body>
+
+<div id="intro" role="dialog" aria-label="Craftily">
+  <div class="doodles" id="doodles" aria-hidden="true"></div>
+  <div class="in">
+    <div class="ilogo">
+      <div class="disc"><img id="ic" src="img/icon.png" alt="" width="238" height="238"></div>
+      <img class="iword" src="img/word.png" alt="Craftily" width="873" height="122">
+    </div>
+    <div class="tag reveal r1">SHAWARMA · ÇEVİRME · FATİH</div>
+    <div class="ilang reveal r2" role="group" aria-label="Language">
+      <button id="i-ar" aria-pressed="true">عربي</button>
+      <button id="i-tr" aria-pressed="false">Türkçe</button>
+    </div>
+    <button class="go" id="go"><span class="ar">اضغط للبدء</span><span class="tr">Başlamak için dokunun</span></button>
+    <div class="icons reveal r4">
+      <a data-wa href="https://wa.me/905063597405" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg></a>
+      <a href="tel:+905063597405" aria-label="Call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></a>
+      <a href="https://www.instagram.com/craftily_restaurant/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Craftily%20Restaurant&query_place_id=ChIJ9fJB-Iu7yhQRuF-wB6GP2sI" aria-label="Google Maps"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></a>
+    </div>
+  </div>
+  <div class="dm"><span class="ar">نسخة تجريبية</span><span class="tr">Demo sürüm</span></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Craftily">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#3B3B3E"/><image href="img/icon.png" x="9" y="9" width="30" height="30"/></svg>
+      <img class="wm" src="img/word.png" alt="Craftily" width="873" height="122" style="filter:brightness(.62)">
+    </a>
+    <nav class="top">
+      <a href="#menu"><span class="ar">المنيو</span><span class="tr">Menü</span></a>
+      <a href="#visit"><span class="ar">الموقع والدوام</span><span class="tr">Adres ve saatler</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="l-ar" aria-pressed="true">عربي</button>
+      <button id="l-tr" aria-pressed="false">Türkçe</button>
+    </div>
+  </div>
+</header>
+<div class="demo"><span class="ar">نسخة تجريبية</span><span class="tr">Demo</span></div>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span class="ar">شاورما عربي وفروج مشوي، بقلب الفاتح</span><span class="tr">Arap usulü döner ve tavuk çevirme, Fatih'in kalbinde</span></h1>
+      <p><span class="ar">من سندويش الشاورما لوجبات العيلة والفروج المشوي. اختار طلبك من المنيو وبيوصل للمحل على واتساب بكبسة وحدة.</span><span class="tr">Döner dürümden aile menülerine ve tavuk çevirmeye kadar. Siparişinizi menüden seçin, tek dokunuşla WhatsApp'tan restorana gitsin.</span></p>
+      <div class="cta">
+        <a class="btn dark" href="#menu"><span class="ar">شوف المنيو</span><span class="tr">Menüyü gör</span></a>
+        <a class="btn wa" data-wa href="https://wa.me/905063597405"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg><span class="ar">اطلب على واتساب</span><span class="tr">WhatsApp'tan sipariş</span></a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>★ 4.4</b><span class="ar">على Google، أكتر من 350 تقييم</span><span class="tr">Google'da 350'den fazla yorum</span></span>
+        <span class="chip"><span class="ar">مفتوح كل يوم من 12 الظهر لـ 11:30 بالليل</span><span class="tr">Her gün 12:00 – 23:30</span></span>
+      </div>
+    </div>
+
+    <figure class="stage">
+      <span class="badge"><b>4.4</b>★</span>
+      <div class="frame" id="slides">
+
+        <!-- 1: shawarma spit -->
+        <div class="slide on">
+          <svg viewBox="0 0 520 400" role="img" aria-label="Shawarma">
+            <defs>
+              <clipPath id="cone"><path d="M196 70h128l-22 250h-84Z"/></clipPath>
+              <linearGradient id="heatg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+            </defs>
+            <rect width="520" height="400" fill="var(--paper)"/>
+            <rect x="350" y="70" width="60" height="250" rx="14" fill="#3B3B3E"/>
+            <rect class="heat" x="360" y="84" width="40" height="222" rx="8" fill="url(#heatg)"/>
+            <rect x="256" y="40" width="8" height="310" rx="4" fill="#77777B"/>
+            <g clip-path="url(#cone)">
+              <g class="spin">
+                <rect x="180" y="40" width="160" height="380" fill="#C67A2E"/>
+                <g fill="#8E4F1C">
+                  <rect x="180" y="52" width="160" height="7"/><rect x="180" y="76" width="160" height="7"/><rect x="180" y="100" width="160" height="7"/><rect x="180" y="124" width="160" height="7"/><rect x="180" y="148" width="160" height="7"/><rect x="180" y="172" width="160" height="7"/><rect x="180" y="196" width="160" height="7"/><rect x="180" y="220" width="160" height="7"/><rect x="180" y="244" width="160" height="7"/><rect x="180" y="268" width="160" height="7"/><rect x="180" y="292" width="160" height="7"/><rect x="180" y="316" width="160" height="7"/><rect x="180" y="340" width="160" height="7"/><rect x="180" y="364" width="160" height="7"/><rect x="180" y="388" width="160" height="7"/>
+                </g>
+                <g fill="#E9A45A" opacity=".8">
+                  <rect x="180" y="62" width="160" height="4"/><rect x="180" y="110" width="160" height="4"/><rect x="180" y="158" width="160" height="4"/><rect x="180" y="206" width="160" height="4"/><rect x="180" y="254" width="160" height="4"/><rect x="180" y="302" width="160" height="4"/><rect x="180" y="350" width="160" height="4"/><rect x="180" y="398" width="160" height="4"/>
+                </g>
+              </g>
+              <path d="M196 70h40l-10 250h-8Z" fill="#000" opacity=".12"/>
+              <path d="M290 70h34l-22 250h-14Z" fill="#fff" opacity=".12"/>
+            </g>
+            <ellipse cx="260" cy="70" rx="66" ry="12" fill="#8E4F1C"/>
+            <rect x="200" y="330" width="120" height="16" rx="8" fill="#3B3B3E"/>
+            <g class="knife"><rect x="120" y="120" width="12" height="70" rx="5" fill="#3B3B3E"/><path d="M126 190l10 4 0 110c-10 0-16-8-16-18Z" fill="#cfd2d6"/></g>
+            <g class="drop"><rect x="200" y="240" width="18" height="8" rx="4" fill="#C67A2E"/><rect x="210" y="262" width="14" height="7" rx="3" fill="#8E4F1C"/></g>
+            <rect x="140" y="352" width="240" height="10" rx="5" fill="#FECA36"/>
+          </svg>
+          <div class="cap"><span class="ar">شاورما عربي</span><span class="tr">Döner Dürüm Porsiyon</span><small>280 ₺</small></div>
+        </div>
+
+        <!-- 2: wrap meal -->
+        <div class="slide">
+          <svg viewBox="0 0 520 400" role="img" aria-label="Shawarma meal">
+            <rect width="520" height="400" fill="var(--paper)"/>
+            <ellipse cx="260" cy="300" rx="210" ry="46" fill="#3B3B3E"/>
+            <ellipse cx="260" cy="290" rx="200" ry="40" fill="#FECA36"/>
+            <g class="bob">
+              <g transform="rotate(-18 230 210)">
+                <rect x="110" y="170" width="240" height="70" rx="35" fill="#F3DDB0"/>
+                <rect x="110" y="170" width="240" height="70" rx="35" fill="none" stroke="#D9B677" stroke-width="4"/>
+                <path d="M140 180q20 10 0 20M180 182q20 10 0 20M220 184q20 10 0 20M260 186q20 10 0 20" stroke="#E7C98F" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <rect x="250" y="164" width="110" height="82" rx="12" fill="#fff" stroke="#E2E2E6" stroke-width="3"/>
+                <rect x="250" y="190" width="110" height="18" fill="#FECA36"/>
+                <ellipse cx="112" cy="205" rx="18" ry="34" fill="#C67A2E"/>
+                <path d="M100 190q8 6 0 12M108 206q8 6 0 12" stroke="#6BA544" stroke-width="5" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g transform="translate(360 150)">
+              <g fill="#FFD36B" stroke="#E9B21A" stroke-width="2"><rect x="18" y="0" width="14" height="80" rx="4"/><rect x="36" y="-10" width="14" height="90" rx="4"/><rect x="54" y="2" width="14" height="78" rx="4"/><rect x="72" y="-6" width="14" height="86" rx="4"/></g>
+              <path d="M8 50h92l-10 80H18Z" fill="#E52521"/>
+              <path d="M8 50h92l-3 20H11Z" fill="#fff" opacity=".25"/>
+            </g>
+            <g transform="translate(70 230)"><path d="M0 0h50l-6 40H6Z" fill="#fff" stroke="#3B3B3E" stroke-width="3"/><ellipse cx="25" cy="2" rx="25" ry="7" fill="#FFF6DA" stroke="#3B3B3E" stroke-width="3"/></g>
+            <g class="steam" stroke="#C9C9CE" stroke-width="5" fill="none" stroke-linecap="round"><path d="M200 120q-10-14 0-28t0-28"/><path d="M240 110q-10-14 0-28t0-28"/><path d="M280 120q-10-14 0-28t0-28"/></g>
+          </svg>
+          <div class="cap"><span class="ar">وجبة كرافتلي</span><span class="tr">Craftily Menüsü</span><small>450 ₺</small></div>
+        </div>
+
+        <!-- 3: grilled chicken -->
+        <div class="slide">
+          <svg viewBox="0 0 520 400" role="img" aria-label="Grilled chicken">
+            <rect width="520" height="400" fill="var(--paper)"/>
+            <ellipse cx="260" cy="300" rx="200" ry="50" fill="#E2E2E6"/>
+            <ellipse cx="260" cy="292" rx="186" ry="42" fill="#fff" stroke="#3B3B3E" stroke-width="4"/>
+            <g class="bob">
+              <path d="M150 250c-10-80 50-140 120-140s130 50 110 130c-6 30-60 46-120 46s-104-10-110-36Z" fill="#B8641F"/>
+              <path d="M175 236c-6-56 40-102 96-102s100 36 88 96" fill="#D98A3A"/>
+              <path d="M210 160c20-14 50-18 74-10" stroke="#F2B866" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+              <path d="M340 230c30-10 56-4 64 14s-10 30-30 26" fill="#B8641F"/>
+              <circle cx="410" cy="262" r="12" fill="#fff" stroke="#3B3B3E" stroke-width="3"/>
+              <path d="M180 236c-30-10-56-4-64 14s10 30 30 26" fill="#B8641F"/>
+              <circle cx="110" cy="268" r="12" fill="#fff" stroke="#3B3B3E" stroke-width="3"/>
+            </g>
+            <g fill="#6BA544"><circle cx="160" cy="300" r="10"/><circle cx="360" cy="304" r="9"/></g>
+            <g fill="#E52521"><circle cx="180" cy="306" r="8"/><circle cx="340" cy="310" r="8"/></g>
+            <g class="steam" stroke="#C9C9CE" stroke-width="5" fill="none" stroke-linecap="round"><path d="M220 96q-10-14 0-28t0-28"/><path d="M262 86q-10-14 0-28t0-28"/><path d="M304 96q-10-14 0-28t0-28"/></g>
+          </svg>
+          <div class="cap"><span class="ar">فروج مشوي مع بطاطا وسرفيس</span><span class="tr">Tam Tavuk Çevirme</span><small>630 ₺</small></div>
+        </div>
+
+        <!-- 4: family box -->
+        <div class="slide">
+          <svg viewBox="0 0 520 400" role="img" aria-label="Family menu">
+            <rect width="520" height="400" fill="var(--paper)"/>
+            <ellipse cx="260" cy="350" rx="200" ry="18" fill="#E2E2E6"/>
+            <g class="bob">
+              <g stroke="#B88A45" stroke-width="3">
+                <g transform="rotate(-10 180 170)"><rect x="150" y="80" width="60" height="180" rx="30" fill="#F3DDB0"/><ellipse cx="180" cy="96" rx="26" ry="14" fill="#C67A2E"/><path d="M164 92q8-6 16 0M180 98q8-6 16 0" stroke="#6BA544" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+                <g><rect x="230" y="60" width="60" height="200" rx="30" fill="#F3DDB0"/><ellipse cx="260" cy="76" rx="26" ry="14" fill="#C67A2E"/><path d="M244 72q8-6 16 0M260 78q8-6 16 0" stroke="#6BA544" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+                <g transform="rotate(10 340 170)"><rect x="310" y="80" width="60" height="180" rx="30" fill="#F3DDB0"/><ellipse cx="340" cy="96" rx="26" ry="14" fill="#C67A2E"/><path d="M324 92q8-6 16 0M340 98q8-6 16 0" stroke="#6BA544" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+              </g>
+            </g>
+            <path d="M100 190h320l-22 150H122Z" fill="#3B3B3E"/>
+            <path d="M100 190h320l-5 36H105Z" fill="#FECA36"/>
+            <circle cx="260" cy="280" r="34" fill="#FECA36"/>
+            <image href="img/icon.png" x="236" y="256" width="48" height="48"/>
+            <g transform="translate(70 270)"><path d="M0 0h44l-5 36H5Z" fill="#fff" stroke="#3B3B3E" stroke-width="3"/><ellipse cx="22" cy="2" rx="22" ry="6" fill="#FFF6DA" stroke="#3B3B3E" stroke-width="3"/></g>
+            <g transform="translate(406 270)"><path d="M0 0h44l-5 36H5Z" fill="#fff" stroke="#3B3B3E" stroke-width="3"/><ellipse cx="22" cy="2" rx="22" ry="6" fill="#E8F2D8" stroke="#3B3B3E" stroke-width="3"/><circle cx="16" cy="2" r="3" fill="#6BA544"/><circle cx="28" cy="3" r="3" fill="#6BA544"/></g>
+          </svg>
+          <div class="cap"><span class="ar">عربي عائلي 3 أشخاص</span><span class="tr">Aile Döner Dürüm Porsiyon (3 Adet)</span><small>650 ₺</small></div>
+        </div>
+
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="menu">
+  <div class="wrap">
+    <div class="menuhead">
+      <h2><span class="ar">المنيو</span><span class="tr">Menü</span></h2>
+      <small><span class="ar">اضغط + جنب أي صنف، وبس تخلص ابعت السلة كلها على واتساب.</span><span class="tr">Ürünlerin yanındaki + ile ekleyin, sonra sepetin tamamını WhatsApp'tan gönderin.</span></small>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Menu sections"></nav>
+    <div id="grid"></div>
+    <p class="note"><span class="ar">الأسعار بالليرة التركية. "سرفيس" يعني المقبلات والصوصات اللي بتجي مع الوجبة.</span><span class="tr">Fiyatlar Türk lirasıdır. Servis: menüyle gelen yan ürünler ve soslar.</span></p>
+  </div>
+</section>
+
+<section class="facts band">
+  <div class="wrap">
+    <div class="fact"><div class="big">4.4 ★</div><div><span class="ar">تقييم كرافتلي على Google من أكتر من 350 زبون</span><span class="tr">350'den fazla müşteriden Google puanı</span></div></div>
+    <div class="fact"><div class="big" dir="ltr">12:00 – 23:30</div><div><span class="ar">مفتوحين كل أيام الأسبوع</span><span class="tr">Haftanın her günü açığız</span></div></div>
+    <div class="fact"><div class="big"><span class="ar">3 طرق</span><span class="tr">3 seçenek</span></div>
+      <div class="serv"><span class="ar">بالمطعم</span><span class="tr">Restoranda</span><span class="ar">سفري</span><span class="tr">Gel al</span><span class="ar">توصيل</span><span class="tr">Paket servis</span></div></div>
+  </div>
+</section>
+
+<section class="visit band" id="visit">
+  <div class="wrap">
+    <div>
+      <h2><span class="ar">تعال لعنا</span><span class="tr">Bizi ziyaret edin</span></h2>
+      <p class="addr"><span class="ar">الخرقة الشريفة، جادة بالي باشا، بناء أدي جوزال، رقم 153/1A، الفاتح</span><span class="tr">Hırka-i Şerif Mah., Bâlipaşa Cad., No: 153/1A, Fatih / İstanbul</span></p>
+      <table class="hours">
+        <tr><td><span class="ar">كل يوم</span><span class="tr">Her gün</span></td><td>12:00 – 23:30</td></tr>
+        <tr><td><span class="ar">رقم الطلبات</span><span class="tr">Alo Paket</span></td><td><a href="tel:+905063597405">0506 359 74 05</a></td></tr>
+        <tr><td><span class="ar">للملاحظات والاستفسارات (إدارة المطعم)</span><span class="tr">Yorum ve sorularınız için (yönetim)</span></td><td><a href="tel:+905389441421">0538 944 14 21</a></td></tr>
+      </table>
+      <div class="cta">
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Craftily%20Restaurant&query_place_id=ChIJ9fJB-Iu7yhQRuF-wB6GP2sI"><span class="ar">افتح بالخرائط</span><span class="tr">Haritada aç</span></a>
+        <a class="btn wa" data-wa href="https://wa.me/905063597405"><span class="ar">اطلب توصيل</span><span class="tr">Paket sipariş</span></a>
+      </div>
+    </div>
+    <div class="map"><iframe title="Craftily map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=41.021049,28.9413143&z=17&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="#top" aria-label="Craftily">
+    <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#3B3B3E"/><image href="img/icon.png" x="9" y="9" width="30" height="30"/></svg>
+    <img class="wm" src="img/word.png" alt="Craftily" width="873" height="122" style="filter:brightness(.62)">
+  </a>
+  <p><span class="ar">مطعم كرافتلي، شاورما وفروج مشوي، الفاتح، إسطنبول</span><span class="tr">Craftily Restaurant, döner ve tavuk çevirme, Fatih, İstanbul</span></p>
+  <p dir="ltr">0506 359 74 05 · 12:00 – 23:30</p>
+  <div class="soc">
+    <a href="https://www.instagram.com/craftily_restaurant/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=100093449252980" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8Z"/></svg></a>
+    <a data-wa href="https://wa.me/905063597405" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+  </div>
+  <p style="opacity:.6;font-size:13px;margin-top:14px"><span class="ar">نسخة تجريبية</span><span class="tr">Demo sürüm</span></p>
+</footer>
+
+<div id="cart" aria-live="polite">
+  <span class="cnt" id="c-n">0</span>
+  <span class="txt"><span class="ar">المجموع</span><span class="tr">Toplam</span> <b id="c-t" dir="ltr"></b><small id="c-l"></small></span>
+  <a class="btn wa" id="c-go" href="https://wa.me/905063597405"><span class="ar">ابعت عواتساب</span><span class="tr">WhatsApp'a gönder</span></a>
+</div>
+<div class="sticky">
+  <a class="btn wa" data-wa href="https://wa.me/905063597405"><span class="ar">اطلب على واتساب</span><span class="tr">WhatsApp sipariş</span></a>
+  <a class="btn dark" href="tel:+905063597405"><span class="ar">اتصل</span><span class="tr">Ara</span></a>
+</div>
+
+<script>
+{
+const PHONE='905063597405';
+const S='#3B3B3E';
+const IC={
+ wrap:`<svg viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="8" y="22" width="48" height="20" rx="10" fill="#F3DDB0" stroke="${S}" stroke-width="2.5"/><rect x="34" y="20" width="22" height="24" rx="4" fill="#fff" stroke="${S}" stroke-width="2.5"/><ellipse cx="10" cy="32" rx="5" ry="9" fill="#C67A2E" stroke="${S}" stroke-width="2"/></g></svg>`,
+ somun:`<svg viewBox="0 0 64 64"><path d="M6 36c0-10 12-16 26-16s26 6 26 16-12 12-26 12S6 46 6 36Z" fill="#E9B46A" stroke="${S}" stroke-width="2.5"/><path d="M8 36h48" stroke="${S}" stroke-width="2"/><path d="M10 37q22 8 44 0" fill="#C67A2E"/><path d="M8 34q6-3 12 0t12 0 12 0 12 0" stroke="#6BA544" stroke-width="3" fill="none"/></svg>`,
+ doner:`<svg viewBox="0 0 64 64"><rect x="31" y="4" width="3" height="56" fill="${S}"/><path d="M18 10h28l-6 42H24Z" fill="#C67A2E" stroke="${S}" stroke-width="2.5"/><path d="M19 18h26M20 26h24M21 34h22M22 42h20" stroke="#8E4F1C" stroke-width="3"/><rect x="20" y="52" width="24" height="5" rx="2.5" fill="${S}"/></svg>`,
+ chicken:`<svg viewBox="0 0 64 64"><path d="M10 40c-2-14 9-24 22-24s24 9 21 23c-1 5-10 8-22 8S11 45 10 40Z" fill="#C67A2E" stroke="${S}" stroke-width="2.5"/><path d="M18 30c4-6 10-8 16-8" stroke="#F2B866" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 38l6 4" stroke="${S}" stroke-width="5" stroke-linecap="round"/><circle cx="59" cy="43" r="3" fill="#fff" stroke="${S}" stroke-width="2"/><path d="M8 50h48" stroke="${S}" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+ slices:`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="27" ry="12" fill="#fff" stroke="${S}" stroke-width="2.5"/><g fill="#C67A2E" stroke="${S}" stroke-width="1.5"><rect x="16" y="30" width="16" height="6" rx="3" transform="rotate(-12 24 33)"/><rect x="28" y="32" width="18" height="6" rx="3" transform="rotate(8 37 35)"/><rect x="22" y="38" width="16" height="6" rx="3" transform="rotate(-4 30 41)"/></g><g fill="#FFD36B" stroke="${S}" stroke-width="1.5"><rect x="42" y="36" width="10" height="4" rx="2"/><rect x="40" y="41" width="10" height="4" rx="2"/></g></svg>`,
+ fries:`<svg viewBox="0 0 64 64"><g fill="#FFD36B" stroke="${S}" stroke-width="2"><rect x="20" y="8" width="6" height="28" rx="2"/><rect x="29" y="4" width="6" height="32" rx="2"/><rect x="38" y="9" width="6" height="27" rx="2"/></g><path d="M14 28h36l-5 28H19Z" fill="#E52521" stroke="${S}" stroke-width="2.5"/></svg>`,
+ rice:`<svg viewBox="0 0 64 64"><path d="M8 34h48c0 12-10 20-24 20S8 46 8 34Z" fill="#fff" stroke="${S}" stroke-width="2.5"/><path d="M12 34c2-10 10-16 20-16s18 6 20 16Z" fill="#F7E1A0" stroke="${S}" stroke-width="2.5"/><g fill="#C67A2E"><rect x="22" y="22" width="10" height="5" rx="2.5"/><rect x="33" y="25" width="10" height="5" rx="2.5"/></g><g fill="#6BA544"><circle cx="28" cy="30" r="2"/><circle cx="40" cy="22" r="2"/></g></svg>`,
+ friends:`<svg viewBox="0 0 64 64"><g fill="#F3DDB0" stroke="${S}" stroke-width="2"><rect x="8" y="10" width="12" height="40" rx="6"/><rect x="22" y="6" width="12" height="44" rx="6"/><rect x="36" y="10" width="12" height="40" rx="6"/></g><g fill="#fff" stroke="${S}" stroke-width="2"><rect x="8" y="34" width="12" height="16" rx="3"/><rect x="22" y="34" width="12" height="16" rx="3"/><rect x="36" y="34" width="12" height="16" rx="3"/></g><circle cx="54" cy="44" r="7" fill="#fff" stroke="${S}" stroke-width="2"/></svg>`,
+ box:`<svg viewBox="0 0 64 64"><path d="M6 26h52l-5 30H11Z" fill="${S}"/><path d="M6 26h52l-1 7H7Z" fill="#FECA36" stroke="${S}" stroke-width="2"/><g fill="#F3DDB0" stroke="${S}" stroke-width="2"><rect x="14" y="8" width="10" height="22" rx="5"/><rect x="27" y="5" width="10" height="25" rx="5"/><rect x="40" y="8" width="10" height="22" rx="5"/></g></svg>`,
+ cup:`<svg viewBox="0 0 64 64"><path d="M12 26h24l-3 26H15Z" fill="#fff" stroke="${S}" stroke-width="2.5"/><ellipse cx="24" cy="26" rx="12" ry="4" fill="#FFF6DA" stroke="${S}" stroke-width="2.5"/><path d="M38 30h18l-2 22H40Z" fill="#fff" stroke="${S}" stroke-width="2.5"/><g fill="#6BA544"><circle cx="44" cy="40" r="3"/><circle cx="50" cy="46" r="3"/></g></svg>`
+};
+const CM={ar:'مع جبنة وفطر',tr:'Peynir ve mantarlı'};
+const PS={ar:'مع بطاطا وسرفيس',tr:'Patates ve servis ile'};
+const PM={ar:'مع بطاطا ومايونيز',tr:'Patates ve mayonez ile'};
+const CATS=[
+ {id:'meals',ic:'wrap',ar:'وجبات الشاورما',tr:'Döner Porsiyon',opt:true,items:[
+  {ic:'wrap',p:280,p2:310,ar:'شاورما عربي',tr:'Döner Dürüm Porsiyon'},
+  {ic:'somun',p:320,p2:360,ar:'شاورما عربي خبز صمون',tr:'Döner Ekmek Dürüm Porsiyon'},
+  {ic:'wrap',p:370,p2:410,ar:'شاورما عربي سوبر',tr:'Süper Döner Dürüm Porsiyon'},
+  {ic:'wrap',p:410,p2:470,ar:'شاورما عربي دبل سندويش',tr:'Duble Döner Dürüm Porsiyon'},
+  {ic:'wrap',p:440,ar:'شاورما ماريا مع جبنة وفطر',tr:'Kaşarlı, Mantarlı Mariya Döner'},
+  {ic:'wrap',p:450,ar:'وجبة كرافتلي',tr:'Craftily Menüsü'},
+  {ic:'friends',p:620,ar:'وجبة أصابع، 5 قطع',tr:'Döner Parmak Porsiyon, 5 adet'}]},
+ {id:'sand',ic:'somun',ar:'سندويش الشاورما',tr:'Döner Sandviç',opt:true,items:[
+  {ic:'wrap',p:160,p2:190,ar:'سندويش شاورما',tr:'Tavuk Döner Dürüm'},
+  {ic:'wrap',p:240,p2:290,ar:'سندويش شاورما كبيرة',tr:'Büyük Tavuk Döner Dürüm'},
+  {ic:'wrap',p:220,p2:250,ar:'سندويش شاورما دبل حشوة',tr:'Duble Döner Dürüm'},
+  {ic:'somun',p:230,p2:270,ar:'سندويش شاورما صمون',tr:'Somun Ekmekte Tavuk Döner'},
+  {ic:'wrap',p:100,ar:'أصبع شاورما',tr:'Küçük Tavuk Döner Dürüm'}]},
+ {id:'grill',ic:'chicken',ar:'الفروج المشوي',tr:'Tavuk Çevirme',items:[
+  {ic:'chicken',p:350,ar:'وجبة نص مشوي',tr:'Tavuk Çevirme Porsiyonu (yarım)',d:PS},
+  {ic:'chicken',p:630,ar:'فروج مشوي',tr:'Tam Tavuk Çevirme',d:PS},
+  {ic:'chicken',p:260,ar:'نص مشوي سادة',tr:'Sade Tavuk Çevirme Porsiyonu'},
+  {ic:'chicken',p:500,ar:'فروج مشوي سادة',tr:'Sade Tam Tavuk Çevirme'},
+  {ic:'cup',p:45,ar:'علبة مايونيز',tr:'Mayonez'},
+  {ic:'cup',p:35,ar:'علبة مخلل',tr:'Turşu'}]},
+ {id:'slices',ic:'doner',ar:'شرائح الشاورما',tr:'Döner',items:[
+  {ic:'slices',p:340,ar:'وجبة شرائح شاورما 200 غ',tr:'Döner Porsiyon 200 gr',d:PS},
+  {ic:'slices',p:390,ar:'وجبة شرائح شاورما 250 غ',tr:'Döner Porsiyon 250 gr',d:PS},
+  {ic:'doner',p:600,ar:'نص كيلو شرائح شاورما',tr:'Döner Yarım Kilo, 500 gr',d:PS},
+  {ic:'doner',p:840,ar:'شرائح شاورما 750 غ',tr:'Döner 750 gr',d:PS},
+  {ic:'doner',p:1140,ar:'كيلو شرائح شاورما',tr:'Döner 1000 gr',d:PS},
+  {ic:'slices',p:250,ar:'شرائح شاورما سادة 250 غ',tr:'Sade Döner Porsiyon 250 gr'},
+  {ic:'slices',p:500,ar:'شرائح شاورما سادة 500 غ',tr:'Sade Döner Porsiyon 500 gr'}]},
+ {id:'save',ic:'box',ar:'منيو التوفير',tr:'Tasarruf Menüsü',items:[
+  {ic:'box',p:940,ar:'سندويش شاورما، 6 قطع',tr:'Döner Dürüm (6 adet)'},
+  {ic:'box',p:1230,ar:'سندويش شاورما، 8 قطع',tr:'Döner Dürüm (8 adet)'},
+  {ic:'friends',p:570,ar:'أصابع شاورما، 6 قطع',tr:'Küçük Tavuk Döner Dürüm (6 adet)'},
+  {ic:'box',p:650,ar:'عربي عائلي 3 أشخاص',tr:'Aile Döner Dürüm Porsiyon (3 adet)'},
+  {ic:'box',p:1300,ar:'عربي عائلي 6 أشخاص',tr:'Aile Döner Dürüm Porsiyon (6 adet)'},
+  {ic:'chicken',p:660,ar:'مكس كرافتلي',tr:'250 gr döner + yarım tavuk çevirme porsiyon',d:{ar:'250 غ شاورما + نص فروج مشوي',tr:''}},
+  {ic:'chicken',p:1200,ar:'فروج مشوي، 2',tr:'2 Tane Tavuk Çevirme'}]},
+ {id:'friends',ic:'friends',ar:'منيو الأصدقاء',tr:'Arkadaşlar Menüsü',items:[
+  {ic:'friends',p:1100,ar:'عشر أصابع مع مايونيز ومقبلات وبطاطا محمرة',tr:'On küçük döner dürüm',d:{ar:'',tr:'Mayonez, meze ve kızarmış patates ile'}}]},
+ {id:'extra',ic:'fries',ar:'منيو اكسترا',tr:'Ekstra Menüsü',items:[
+  {ic:'wrap',p:200,ar:'سندويش شاورما',tr:'Tavuk Döner Dürüm',d:PM},
+  {ic:'wrap',p:240,ar:'سندويش شاورما دبل حشوة',tr:'Duble Döner Dürüm',d:PM},
+  {ic:'somun',p:250,ar:'سندويش شاورما صمون',tr:'Somun Ekmekte Tavuk Döner',d:PM},
+  {ic:'friends',p:230,ar:'أصابع شاورما، 2',tr:'Küçük Tavuk Döner Dürüm (2 adet)',d:PM}]},
+ {id:'rice',ic:'rice',ar:'وجبات الرز',tr:'Pilav Porsiyon',items:[
+  {ic:'rice',p:340,ar:'وجبة رز برياني مع شاورما',tr:'Biryani Pilav Üstü Döner'},
+  {ic:'rice',p:360,ar:'وجبة رز برياني مع نص فروج',tr:'Biryani Pilav Üstü Yarım Tavuk'},
+  {ic:'rice',p:150,ar:'رز سادة',tr:'Sade Pilav'},
+  {ic:'rice',p:100,ar:'علبة رز سادة',tr:'Sade Pilav Kutusu'}]},
+ {id:'fries',ic:'fries',ar:'بطاطا',tr:'Patates',items:[
+  {ic:'fries',p:110,ar:'صحن بطاطا شرائح',tr:'Patates Tabağı'},
+  {ic:'fries',p:180,ar:'صحن بطاطا شرائح كبير',tr:'Büyük Patates Tabağı'},
+  {ic:'somun',p:150,ar:'سندويش بطاطا',tr:'Patso Sandviç'}]}
+];
+const fmt=n=>n.toLocaleString('en-US')+' ₺';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lang=()=>document.documentElement.lang;
+const GREET={ar:'مرحبا كرافتلي، بدي اطلب:',tr:'Merhaba Craftily, sipariş vermek istiyorum:'};
+const waLink=()=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(GREET[lang()]);
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
+const cart={};
+const IDX={};CATS.forEach(c=>c.items.forEach((it,i)=>{IDX[c.id+'-'+i]=it;}));
+const itemOf=k=>{const v=k.endsWith('-c');const it=IDX[v?k.slice(0,-2):k];return {it,v,p:v?it.p2:it.p};};
+const label=(k,tr)=>{const o=itemOf(k);return (tr?o.it.tr:o.it.ar)+(o.v?' ('+(tr?CM.tr.toLowerCase():CM.ar)+')':'');};
+const drawCart=()=>{
+  const keys=Object.keys(cart).filter(k=>cart[k]>0),tr=lang()==='tr';
+  const n=keys.reduce((a,k)=>a+cart[k],0);
+  document.getElementById('cart').classList.toggle('show',n>0);document.body.classList.toggle('carting',n>0);
+  document.getElementById('c-n').textContent=n;
+  const total=keys.reduce((a,k)=>a+itemOf(k).p*cart[k],0);
+  document.getElementById('c-t').textContent=fmt(total);
+  document.getElementById('c-l').textContent=keys.map(k=>cart[k]+' × '+label(k,tr)).join(tr?', ':'، ');
+  const lines=keys.map(k=>'• '+cart[k]+' × '+label(k,tr)+' ('+fmt(itemOf(k).p*cart[k])+')');
+  const msg=GREET[lang()]+'\n'+lines.join('\n')+(tr?'\nToplam: ':'\nالمجموع: ')+fmt(total);
+  document.getElementById('c-go').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+};
+const stepper=(k,price,alt,vl)=>{const q=cart[k]||0;return `<div class="var">${vl?`<span class="vl">${vl}</span>`:''}<span class="price${alt?' alt':''}">${fmt(price)}</span><div class="step">${q?`<button class="m" data-k="${k}" data-d="-1" aria-label="−">−</button><b>${q}</b>`:''}<button data-k="${k}" data-d="1" aria-label="+">+</button></div></div>`;};
+const draw=()=>{
+  const tr=lang()==='tr';
+  tabs.innerHTML=CATS.map(c=>`<button data-c="${c.id}">${IC[c.ic]}<span>${esc(tr?c.tr:c.ar)}</span></button>`).join('');
+  const card=(c,it,i)=>{const k=c.id+'-'+i,on=(cart[k]||0)+(cart[k+'-c']||0);const d=it.d&&(tr?it.d.tr:it.d.ar);
+    return `<div class="item${on?' on':''}${it.p2?' two':''}"><div class="pic">${IC[it.ic]}</div><div class="body"><h3>${esc(tr?it.tr:it.ar)}</h3>${d?`<p>${esc(d)}</p>`:''}</div><div class="vars">${stepper(k,it.p,false,it.p2?(tr?'Normal':'عادي'):'')}${it.p2?stepper(k+'-c',it.p2,true,esc(tr?CM.tr:CM.ar)):''}</div></div>`;};
+  grid.innerHTML=CATS.map(c=>`<section class="cat" id="c-${c.id}"><div class="ch"><span class="ti">${IC[c.ic]}${esc(tr?c.tr:c.ar)}</span></div><div class="list">${c.items.map((it,i)=>card(c,it,i)).join('')}</div></section>`).join('');
+  drawCart();markTab();
+  document.querySelectorAll('[data-wa]').forEach(a=>a.href=waLink());
+};
+grid.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+Number(b.dataset.d));const y=b.getBoundingClientRect().top;draw();const nb=grid.querySelector(`button[data-k="${k}"][data-d="${b.dataset.d}"]`)||grid.querySelector(`button[data-k="${k}"]`);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true});}});
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=document.getElementById('c-'+b.dataset.c);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+let curTab='';
+const markTab=()=>{let id=CATS[0].id;for(const c of CATS){const s=document.getElementById('c-'+c.id);if(s&&s.getBoundingClientRect().top<160)id=c.id;}
+  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',b.dataset.c===id));
+  if(id!==curTab){curTab=id;const b=tabs.querySelector(`[data-c="${id}"]`);if(b&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-tabs.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});}};
+addEventListener('scroll',markTab,{passive:true});
+const setLang=l=>{
+  const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+  document.getElementById('l-ar').setAttribute('aria-pressed',l==='ar');
+  document.getElementById('l-tr').setAttribute('aria-pressed',l==='tr');
+  try{localStorage.setItem('craftily-lang',l)}catch(e){}
+  curTab='';draw();
+};
+document.getElementById('l-ar').onclick=()=>setLang('ar');
+document.getElementById('l-tr').onclick=()=>setLang('tr');
+let saved='ar';try{saved=localStorage.getItem('craftily-lang')||'ar'}catch(e){}
+setLang(saved==='tr'?'tr':'ar');
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* hero slideshow */
+{const sl=[...document.querySelectorAll('#slides .slide')],dt=[...document.querySelectorAll('#dots i')];let si=0;
+ if(sl.length>1&&!still)setInterval(()=>{sl[si].classList.remove('on');dt[si].classList.remove('on');si=(si+1)%sl.length;sl[si].classList.add('on');dt[si].classList.add('on');},3500);}
+
+/* opening screen */
+const intro=document.getElementById('intro');
+const syncI=()=>{document.getElementById('i-ar').setAttribute('aria-pressed',lang()==='ar');document.getElementById('i-tr').setAttribute('aria-pressed',lang()==='tr');};
+syncI();
+document.getElementById('i-ar').onclick=()=>{setLang('ar');syncI();};
+document.getElementById('i-tr').onclick=()=>{setLang('tr');syncI();};
+document.body.style.overflow='hidden';
+let run=true;
+document.getElementById('go').onclick=()=>{intro.classList.add('gone');document.body.style.overflow='';setTimeout(()=>{run=false;intro.style.display='none';},750);};
+const ic=document.getElementById('ic');
+if(!still)setInterval(()=>{if(!run)return;ic.classList.remove('wob');void ic.offsetWidth;ic.classList.add('wob');},3000);
+/* floating food doodles */
+const dd=document.getElementById('doodles'),kinds=Object.keys(IC);
+if(!still)for(let i=0;i<16;i++){
+  const w=document.createElement('div');w.innerHTML=IC[kinds[i%kinds.length]];const s=w.firstChild;
+  const sz=40+Math.random()*40;
+  s.style.cssText=`left:${(i*6.3+Math.random()*4)%96}%;width:${sz}px;height:${sz}px;animation-duration:${9+Math.random()*8}s;animation-delay:${-Math.random()*14}s;--r:${(Math.random()<.5?-1:1)*(90+Math.random()*200)}deg`;
+  dd.appendChild(s);
+}
+}
+</script>
+</body>
+</html>
