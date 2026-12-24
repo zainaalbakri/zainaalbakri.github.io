@@ -58,7 +58,9 @@ html[lang=tr] .hero h1{letter-spacing:-.5px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);padding:7px 14px;border-radius:999px;font-weight:700;font-size:15px}
 .chip b{color:#ffd29a}
 .hphoto{margin:0;position:relative;justify-self:center;width:min(100%,520px)}
-.hphoto img{width:100%;border-radius:28px;border:6px solid #fff;box-shadow:0 24px 50px rgba(0,0,0,.3);transform:rotate(-3deg);animation:float 5s ease-in-out infinite}
+.hphoto .frame{position:relative;aspect-ratio:520/380;border-radius:28px;border:6px solid #fff;overflow:hidden;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.3);transform:rotate(-3deg);animation:float 5s ease-in-out infinite}
+.hphoto .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 4s ease-out}
+.hphoto .frame img.on{opacity:1;transform:scale(1)}
 .hphoto .badge{position:absolute;top:-14px;inset-inline-start:-6px;width:84px;height:84px;border-radius:50%;background:var(--org);color:#1a0f05;display:grid;place-content:center;text-align:center;font:800 15px/1 Montserrat,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:rotate(8deg)}
 .hphoto .badge b{font-size:24px;display:block}
 @keyframes float{50%{transform:rotate(-1deg) translateY(-8px)}}
@@ -231,7 +233,7 @@ body.carting .sticky{display:none}
       </div>
     </div>
 
-    <figure class="hphoto"><img src="img/mini-meal.webp" alt="Farooj" width="520" height="371"><span class="badge"><b>4.7</b>★</span></figure>
+    <figure class="hphoto"><div class="frame" id="slides"><img class="on" src="img/mini-meal.webp" alt="Farooj" width="520" height="371"><img src="img/markook-meal.webp" alt="" loading="lazy"><img src="img/whole-chicken.webp" alt="" loading="lazy"><img src="img/lebanese-meal.webp" alt="" loading="lazy"><img src="img/hummus.webp" alt="" loading="lazy"><img src="img/wheat-meal.webp" alt="" loading="lazy"></div><span class="badge"><b>4.7</b>★</span></figure>
   </div>
 </section>
 
@@ -379,6 +381,10 @@ document.getElementById('l-ar').onclick=()=>setLang('ar');
 document.getElementById('l-tr').onclick=()=>setLang('tr');
 let saved='ar';try{saved=localStorage.getItem('farooj-lang')||'ar'}catch(e){}
 setLang(saved==='tr'?'tr':'ar');
+
+/* hero dishes slideshow */
+{const sl=[...document.querySelectorAll('#slides img')];let si=0;
+ if(sl.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{sl[si].classList.remove('on');si=(si+1)%sl.length;sl[si].classList.add('on');},3500);}
 
 /* opening screen */
 const intro=document.getElementById('intro'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
