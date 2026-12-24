@@ -74,7 +74,7 @@ html[lang=tr] .hero h1{letter-spacing:-.5px}
 .item p{margin:2px 0 0;color:var(--soft);font-size:15px;line-height:1.45}
 .item .add{margin-inline-start:auto;flex:none;width:44px;height:44px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;text-decoration:none}
 .item .add svg{width:22px;height:22px}
-.star{color:var(--red);font-size:13px;font-weight:800;display:inline-block;margin-inline-start:6px}
+.price{margin-top:4px;font:800 17px Montserrat,Cairo,sans-serif;color:var(--red);direction:ltr;unicode-bidi:isolate}
 
 /* facts */
 .facts{background:var(--night);color:#f7f2ec}
@@ -207,7 +207,7 @@ body.carting .sticky{display:none}
   <div class="wrap">
     <div>
       <h1><span class="ar">فروج على الفحم، على الطريقة اللبنانية</span><span class="tr">Lübnan usulü kömürde tavuk</span></h1>
-      <p><span class="ar">مشوي على الجمر وطازة كل يوم، مع ثومية وراب ودجاج وفتوش. قدّام محطة ترام يوسف باشا بأكسراي.</span><span class="tr">Her gün taze, közde pişmiş tavuk; yanında sarımsak sosu, tavuk dürüm ve fattuş. Aksaray'da Yusufpaşa tramvay durağının tam karşısında.</span></p>
+      <p><span class="ar">مشوي على الجمر وطازة كل يوم، مع كريم الثوم والسكريت صوص. قدّام محطة ترام يوسف باشا بأكسراي.</span><span class="tr">Her gün taze, közde pişmiş tavuk; sarımsak kreması ve özel sos ile. Aksaray'da Yusufpaşa tramvay durağının tam karşısında.</span></p>
       <div class="cta">
         <a class="btn wa" data-wa href="https://wa.me/905333820990"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2Z"/></svg><span class="ar">اطلب على واتساب</span><span class="tr">WhatsApp'tan sipariş</span></a>
         <a class="btn call" href="tel:+905333820990"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span dir="ltr">0533 382 09 90</span></a>
@@ -269,7 +269,7 @@ body.carting .sticky{display:none}
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="grid" id="grid"></div>
-    <p class="note"><span class="ar">نسخة تجريبية: الأصناف المعلّمة ★ من تقييمات الزبائن، والباقي أمثلة. الأسعار والصور بتنضاف من منيو المحل.</span><span class="tr">Demo sürüm: ★ işaretliler müşteri yorumlarından, diğerleri örnektir. Fiyatlar ve fotoğraflar restoranın menüsünden eklenecek.</span></p>
+    <p class="note"><span class="ar">الأسعار بالليرة التركية. صور الأكل الحقيقية بتنضاف بالنسخة النهائية.</span><span class="tr">Fiyatlar Türk lirasıdır. Gerçek yemek fotoğrafları son sürümde eklenecek.</span></p>
   </div>
 </section>
 
@@ -324,7 +324,7 @@ body.carting .sticky{display:none}
 
 <div id="cart" aria-live="polite">
   <span class="cnt" id="c-n">0</span>
-  <span class="txt"><span class="ar">طلبك جاهز</span><span class="tr">Siparişiniz hazır</span><small id="c-l"></small></span>
+  <span class="txt"><span class="ar">المجموع</span><span class="tr">Toplam</span> <b id="c-t" dir="ltr"></b><small id="c-l"></small></span>
   <a class="btn wa" id="c-go" href="https://wa.me/905333820990"><span class="ar">ابعت عواتساب</span><span class="tr">WhatsApp'a gönder</span></a>
 </div>
 <div class="sticky">
@@ -344,22 +344,24 @@ const IC={
  drink:'<svg viewBox="0 0 64 64"><path d="M20 14h24l-3 40H23Z" fill="#fff"/><path d="M21 26h22l-2 28H23Z" fill="#141414" opacity=".15"/><path d="M36 14l6-8" stroke="#141414" stroke-width="3" stroke-linecap="round"/></svg>'
 };
 const CATS=[
- {id:'grill',ar:'فروج على الفحم',tr:'Kömürde tavuk',items:[
-  {ic:'chicken',ok:1,ar:'فروج كامل على الفحم',tr:'Bütün kömür tavuk',dar:'مع ثومية وخبز ومخلل',dtr:'Sarımsak sosu, ekmek ve turşu ile'},
-  {ic:'chicken',ar:'نص فروج',tr:'Yarım tavuk',dar:'مع ثومية وبطاطا',dtr:'Sarımsak sosu ve patates ile'},
-  {ic:'chicken',ar:'ربع فروج',tr:'Çeyrek tavuk',dar:'وجبة لشخص',dtr:'Tek kişilik porsiyon'}]},
+ {id:'grill',ar:'دجاج على الفحم',tr:'Kömürde tavuk',items:[
+  {ic:'chicken',p:1000,ar:'دجاج كامل',tr:'Bütün tavuk',dar:'مع رز وبطاطا وكريم ثوم وسكريت صوص ومخلل',dtr:'Pilav, patates, sarımsak kreması, özel sos ve turşu ile'},
+  {ic:'chicken',p:550,ar:'نصف دجاجة',tr:'Yarım tavuk',dar:'مع بطاطا ورز وسكريت صوص وكريم ثوم ومخلل',dtr:'Patates, pilav, özel sos, sarımsak kreması ve turşu ile'}]},
+ {id:'meals',ar:'وجبات',tr:'Menüler',items:[
+  {ic:'wrap',p:320,ar:'وجبة سندويش ميني',tr:'Mini dürüm menü',dar:'',dtr:''},
+  {ic:'wrap',p:320,ar:'وجبة سندويش خبز مرقوق',tr:'Saç ekmeği dürüm menü',dar:'120 غرام',dtr:'120 gr'},
+  {ic:'wrap',p:320,ar:'وجبة سندويش قمحة كاملة',tr:'Tam buğday dürüm menü',dar:'120 غرام',dtr:'120 gr'},
+  {ic:'wrap',p:310,ar:'وجبة سندويش خبز لبناني',tr:'Lübnan ekmeği dürüm menü',dar:'',dtr:''}]},
  {id:'wraps',ar:'سندويشات',tr:'Dürümler',items:[
-  {ic:'wrap',ok:1,ar:'راب الدجاج',tr:'Tavuk dürüm',dar:'دجاج مشوي وثومية ومخلل',dtr:'Izgara tavuk, sarımsak sosu ve turşu'},
-  {ic:'wrap',ar:'سندويش طاووق',tr:'Tavuk şiş dürüm',dar:'طاووق متبّل على الفحم',dtr:'Közde marine tavuk şiş'}]},
- {id:'sides',ar:'سلطات ومقبلات',tr:'Salata ve mezeler',items:[
-  {ic:'salad',ok:1,ar:'فتوش',tr:'Fattuş',dar:'خضرة طازة وخبز محمّص ودبس رمان',dtr:'Taze yeşillik, kıtır ekmek ve nar ekşisi'},
-  {ic:'bowl',ar:'ثومية',tr:'Sarımsak sosu (Toum)',dar:'على الطريقة اللبنانية',dtr:'Lübnan usulü'},
-  {ic:'bowl',ar:'حمص',tr:'Humus',dar:'مع زيت زيتون',dtr:'Zeytinyağı ile'},
-  {ic:'fries',ar:'بطاطا مقلية',tr:'Patates kızartması',dar:'مقرمشة',dtr:'Çıtır'}]},
- {id:'drinks',ar:'مشروبات',tr:'İçecekler',items:[
-  {ic:'drink',ar:'عيران',tr:'Ayran',dar:'بارد',dtr:'Soğuk'},
-  {ic:'drink',ar:'مشروبات غازية',tr:'Gazlı içecekler',dar:'',dtr:''}]}
+  {ic:'wrap',p:175,ar:'سندويش دجاج على الفحم',tr:'Kömür tavuk dürüm',dar:'بالخبز اللبناني',dtr:'Lübnan ekmeğinde'},
+  {ic:'wrap',p:190,ar:'سندويش دجاج مرقوق',tr:'Saç ekmeği tavuk dürüm',dar:'',dtr:''},
+  {ic:'wrap',p:190,ar:'سندويش دجاج شوفان',tr:'Yulaflı tavuk dürüm',dar:'',dtr:''}]},
+ {id:'sides',ar:'مقبلات',tr:'Yan ürünler',items:[
+  {ic:'fries',p:150,ar:'علبة بطاطا فرايز',tr:'Patates kızartması (kutu)',dar:'',dtr:''},
+  {ic:'bowl',p:175,ar:'طبق حمص',tr:'Humus tabağı',dar:'',dtr:''},
+  {ic:'salad',p:200,ar:'فتوش',tr:'Fattuş',dar:'',dtr:''}]}
 ];
+const fmt=n=>n.toLocaleString('en-US')+' ₺';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const waIcon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>';
 const lang=()=>document.documentElement.lang;
@@ -376,16 +378,18 @@ const drawCart=()=>{
   const n=keys.reduce((a,k)=>a+cart[k],0);
   const el=document.getElementById('cart');el.classList.toggle('show',n>0);document.body.classList.toggle('carting',n>0);
   document.getElementById('c-n').textContent=n;
-  const lines=keys.map(k=>{const it=findItem(k);return cart[k]+' × '+(tr?it.tr:it.ar);});
-  document.getElementById('c-l').textContent=lines.join('، ');
-  const msg=(tr?'Merhaba Farooj, sipariş vermek istiyorum:\n':'مرحبا Farooj، بدي اطلب:\n')+lines.map(l=>'• '+l).join('\n');
+  const lines=keys.map(k=>{const it=findItem(k);return cart[k]+' × '+(tr?it.tr:it.ar)+' ('+fmt(it.p*cart[k])+')';});
+  const total=keys.reduce((a,k)=>a+findItem(k).p*cart[k],0);
+  document.getElementById('c-t').textContent=fmt(total);
+  document.getElementById('c-l').textContent=keys.map(k=>cart[k]+' × '+(tr?findItem(k).tr:findItem(k).ar)).join('، ');
+  const msg=(tr?'Merhaba Farooj, sipariş vermek istiyorum:\n':'مرحبا Farooj، بدي اطلب:\n')+lines.map(l=>'• '+l).join('\n')+(tr?'\nToplam: ':'\nالمجموع: ')+fmt(total);
   document.getElementById('c-go').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
 };
 grid.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;cart[k]=Math.max(0,(cart[k]||0)+Number(b.dataset.d));draw();});
 const draw=()=>{
   tabs.innerHTML=CATS.map(c=>`<button role="tab" id="t-${c.id}" aria-selected="${c.id===cur}"><span class="ar">${esc(c.ar)}</span><span class="tr">${esc(c.tr)}</span></button>`).join('');
   const c=CATS.find(x=>x.id===cur);
-  grid.innerHTML=c.items.map((it,i)=>{const k=c.id+i,q=cart[k]||0;return `<div class="item${q?' on':''}"><div class="pic">${IC[it.ic]}</div><div><h3><span class="ar">${esc(it.ar)}</span><span class="tr">${esc(it.tr)}</span>${it.ok?'<span class="star">★</span>':''}</h3>${it.dar?`<p><span class="ar">${esc(it.dar)}</span><span class="tr">${esc(it.dtr)}</span></p>`:''}</div><div class="step">${q?`<button class="m" data-k="${k}" data-d="-1" aria-label="-">−</button><b>${q}</b>`:''}<button data-k="${k}" data-d="1" aria-label="+">+</button></div></div>`;}).join('');
+  grid.innerHTML=c.items.map((it,i)=>{const k=c.id+i,q=cart[k]||0;return `<div class="item${q?' on':''}"><div class="pic">${IC[it.ic]}</div><div><h3><span class="ar">${esc(it.ar)}</span><span class="tr">${esc(it.tr)}</span></h3>${it.dar?`<p><span class="ar">${esc(it.dar)}</span><span class="tr">${esc(it.dtr)}</span></p>`:''}<div class="price">${fmt(it.p)}</div></div><div class="step">${q?`<button class="m" data-k="${k}" data-d="-1" aria-label="-">−</button><b>${q}</b>`:''}<button data-k="${k}" data-d="1" aria-label="+">+</button></div></div>`;}).join('');
   drawCart();
   document.querySelectorAll('[data-wa]').forEach(a=>a.href=waLink());
 };
